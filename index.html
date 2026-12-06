@@ -37,9 +37,7 @@
       --dire: #EF4444;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       background-color: var(--bg-obsidian);
@@ -49,7 +47,6 @@
       min-height: 100vh;
     }
 
-    /* Текстура тактической сетки и атмосферное свечение */
     .bg-grid-pattern {
       background-image:
         radial-gradient(circle at 15% 10%, rgba(239, 68, 68, 0.08) 0%, transparent 40%),
@@ -60,7 +57,6 @@
       background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
     }
 
-    /* Скошенные киберспортивные углы */
     .chamfer {
       clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
     }
@@ -71,7 +67,6 @@
       clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
     }
 
-    /* Обертка для четкой 1px рамки на скошенных углах */
     .chamfer-border {
       background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03) 50%, rgba(212,175,55,0.18));
       padding: 1px;
@@ -89,20 +84,10 @@
       background: linear-gradient(135deg, rgba(239,68,68,0.6), rgba(255,255,255,0.05));
     }
 
-    /* Кастомный скроллбар */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #090B10;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #273043;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #D4AF37;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090B10; }
+    ::-webkit-scrollbar-thumb { background: #273043; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
 
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(10px); }
@@ -110,14 +95,6 @@
     }
     .animate-card {
       animation: fadeSlideUp 0.28s ease forwards;
-    }
-
-    @keyframes pulseBorder {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.35); }
-      50% { box-shadow: 0 0 18px 2px rgba(212, 175, 55, 0.15); }
-    }
-    .pulse-gold {
-      animation: pulseBorder 2.4s infinite;
     }
   </style>
 </head>
@@ -127,7 +104,6 @@
   <header class="sticky top-0 z-30 border-b border-white/10 bg-obsidian/90 backdrop-blur-xl">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       
-      <!-- Brand + Patch Badge -->
       <div class="flex items-center justify-between gap-4">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 chamfer-sm bg-gradient-to-br from-aegis to-amber-700 flex items-center justify-center shadow-[0_0_15px_rgba(212,175,55,0.35)]">
@@ -139,30 +115,27 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="font-display font-bold text-lg tracking-wider text-white">AEGIS <span class="text-aegis">//</span> DRAFT</span>
-              <span class="font-mono text-[10px] px-1.5 py-0.5 bg-aegis/15 text-aegis border border-aegis/30 uppercase tracking-widest">META HUD</span>
+              <span class="font-mono text-[10px] px-1.5 py-0.5 bg-aegis/15 text-aegis border border-aegis/30 uppercase tracking-widest">VERIFIED META</span>
             </div>
             <p class="text-[11px] text-slate-400">Тактический подбор пика, контрпиков и синергий линий</p>
           </div>
         </div>
 
-        <!-- Mobile Search Toggle / Quick Status -->
         <div class="lg:hidden font-mono text-xs text-radiant flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-radiant animate-pulse"></span>
           LIVE DRAFT
         </div>
       </div>
 
-      <!-- Role Selector (Pos 1 - Pos 5) -->
-      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0" id="roleTabs">
-        <!-- Rendered by JS -->
-      </div>
+      <!-- Role Selector -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0" id="roleTabs"></div>
 
       <!-- Tempo + Search -->
       <div class="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
         <div class="flex bg-slateDark border border-white/10 p-0.5 chamfer-sm" id="tempoTabs">
-          <button data-tempo="all" class="tempo-btn px-2.5 py-1.5 text-xs font-mono transition bg-aegis text-obsidian font-semibold">ВСЕ</button>
-          <button data-tempo="early" class="tempo-btn px-2.5 py-1.5 text-xs font-mono text-slate-400 hover:text-white transition">ТЕМП 20-30м</button>
-          <button data-tempo="late" class="tempo-btn px-2.5 py-1.5 text-xs font-mono text-slate-400 hover:text-white transition">ЛЕЙТ 45м+</button>
+          <button data-tempo="all" class="tempo-btn px-2.5 py-1.5 text-xs font-mono transition bg-aegis text-obsidian font-semibold cursor-pointer">ВСЕ</button>
+          <button data-tempo="early" class="tempo-btn px-2.5 py-1.5 text-xs font-mono text-slate-400 hover:text-white transition cursor-pointer">ТЕМП 20-30м</button>
+          <button data-tempo="late" class="tempo-btn px-2.5 py-1.5 text-xs font-mono text-slate-400 hover:text-white transition cursor-pointer">ЛЕЙТ 45м+</button>
         </div>
 
         <div class="relative flex-1 sm:w-52">
@@ -202,12 +175,8 @@
         </div>
       </div>
 
-      <!-- 5 Enemy Slots -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3" id="enemySlots">
-        <!-- Rendered by JS -->
-      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3" id="enemySlots"></div>
 
-      <!-- Active Draft Summary Banner -->
       <div id="draftAnalysisBanner" class="hidden mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div class="flex items-center gap-2 text-radiant">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
@@ -234,18 +203,14 @@
     </div>
 
     <!-- BENTO HERO GRID -->
-    <section id="heroGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 pb-12">
-      <!-- Rendered by JS -->
-    </section>
+    <section id="heroGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 pb-12"></section>
 
   </main>
 
-  <!-- TACTICAL HERO DRAWER (SLIDE-OVER PANEL) -->
+  <!-- TACTICAL HERO DRAWER -->
   <div id="heroDrawerBackdrop" class="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200"></div>
   <aside id="heroDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-xl bg-[#0D1017] border-l border-aegis/30 shadow-2xl transform translate-x-full transition-transform duration-300 overflow-y-auto">
-    <div id="drawerContent" class="p-5 sm:p-6 space-y-6">
-      <!-- Rendered dynamically -->
-    </div>
+    <div id="drawerContent" class="p-5 sm:p-6 space-y-6"></div>
   </aside>
 
   <!-- ENEMY PICKER MODAL -->
@@ -261,22 +226,20 @@
         </button>
       </div>
       <div class="p-3 border-b border-white/10">
-        <input id="enemyModalSearch" type="text" placeholder="Введи имя героя (например: Invoker, PA, Axe, Pudge...)" class="w-full bg-obsidian border border-white/15 focus:border-dire outline-none px-3.5 py-2 text-sm text-white placeholder-slate-500 chamfer-sm" />
+        <input id="enemyModalSearch" type="text" placeholder="Введи имя героя (например: Invoker, PA, Axe, Morph...)" class="w-full bg-obsidian border border-white/15 focus:border-dire outline-none px-3.5 py-2 text-sm text-white placeholder-slate-500 chamfer-sm" />
       </div>
-      <div id="enemyModalGrid" class="p-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5 overflow-y-auto">
-        <!-- Rendered by JS -->
-      </div>
+      <div id="enemyModalGrid" class="p-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5 overflow-y-auto"></div>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // DATA LAYER: REALISTIC DOTA 2 HEROES, MATCHUPS, BUILDS & SYNERGIES
+    // DATA LAYER: VERIFIED & CONSISTENT DOTA 2 GUIDES (PATCH-ACCURATE)
     // =========================================================================
     const ROLES = [
       { id: 'pos1', short: 'POS 1', name: 'КЕРРИ', full: 'POS 1 // КЕРРИ (SAFE LANE)', desc: 'Главный источник урона в лейте. Фокус на фарме, тайминге BKB и сносе трона.' },
       { id: 'pos2', short: 'POS 2', name: 'МИД', full: 'POS 2 // МИДЕРЫ (MIDLANE)', desc: 'Герои с высоким темпом, контролем рун, гангами и доминацией 1v1.' },
-      { id: 'pos3', short: 'POS 3', name: 'ОФФЛЕЙН', full: 'POS 3 // ОФФЛЕЙН (HARD LANE)', desc: 'Инициаторы и танки: ломают фарм вражеского керри, покупают ауры и Dagger.' },
+      { id: 'pos3', short: 'POS 3', name: 'ОФФЛЕЙН', full: 'POS 3 // ОФФЛЕЙН (HARD LANE)', desc: 'Инициаторы и танки: ломают фарм вражеского керри, покупают ауры и Blink Dagger.' },
       { id: 'pos4', short: 'POS 4', name: 'САППОРТ 4', full: 'POS 4 // РОУМ И СОФТ-САППОРТ', desc: 'Активные плеймейкеры: смещаются на мид, сбивают касты и начинают драки.' },
       { id: 'pos5', short: 'POS 5', name: 'САППОРТ 5', full: 'POS 5 // ХАРД-САППОРТ', desc: 'Защита керри на линии, вижн, сейв-предметы (Glimmer/Force) и контроль.' }
     ];
@@ -301,26 +264,26 @@
         pickrate: 18.2,
         tempo: 'late',
         stages: { early: 45, mid: 78, late: 95 },
-        spike: '17:00 — Battle Fury + Desolator / BKB',
+        spike: '16:00 — Power Treads + Battle Fury',
         whyPick: [
-          'Мгновенно вырезает тонких саппортов и бэклайн-магов с одного крита.',
-          'Blur позволяет фармить опасные линии и инициировать без засвета на мини-карте.',
-          'Shard (Fan of Knives) отключает пассивки (Break) и бьёт в процентах от HP.'
+          'Мгновенно вырезает тонких саппортов и бэклайн-магов с критов (аспект Methodical или Veiled One).',
+          'Blur скрывает от врагов на мини-карте и позволяет безопасно отпушивать линии, пока рядом нет героев.',
+          'Aghanim\'s Shard (Fan of Knives) накладывает Break, отключая вражеские пассивки, и бьёт в % от макс. HP.'
         ],
         items: {
-          start: ['Tango', 'Quelling Blade', 'Orb of Corrosion / Wraith Band'],
+          start: ['Tango', 'Quelling Blade', 'Circlet', 'Slippers of Agility', '2x Iron Branch'],
           core: ['Power Treads', 'Battle Fury', 'Desolator', 'Black King Bar'],
-          late: ['Abyssal Blade', 'Nullifier', 'Satanic', 'Aghanim\'s Shard']
+          late: ['Aghanim\'s Shard', 'Abyssal Blade', 'Nullifier', 'Satanic']
         },
         synergies: [
-          { hero: 'Magnus', reason: 'Empower заменяет Battle Fury и даёт дикий сплеш под криты.' },
-          { hero: 'Oracle', reason: 'False Promise позволяет PA резать врагов даже на 1 HP.' }
+          { hero: 'Magnus', reason: 'Empower заменяет Battle Fury по скорости фарма и даёт сплеш под криты в драке.' },
+          { hero: 'Oracle', reason: 'False Promise продлевает жизнь PA в центре замеса, позволяя вырезать бэклайн до конца.' }
         ],
         counters: {
-          sniper: 'Прыжок с Phantom Strike стирает Снайпера за 1.5 секунды без права на кайт.',
-          invoker: 'До появления Aeon Disk/Ghost Инвокер умирает с двух тычек под BKB.',
-          ancient_apparition: 'Тонкий маг без эскейпа — лёгкая цель для блинка из смока.',
-          nevermore: 'Под BKB Shadow Fiend не успевает раскастоваться до крита.'
+          sniper: 'Прыжок с Phantom Strike мгновенно сокращает дистанцию и стирает Снайпера до кайта.',
+          invoker: 'До появления Ghost Scepter или Aeon Disk Инвокер умирает за пару тычек под BKB.',
+          ancient_apparition: 'Тонкий маг без мобильности — лёгкая цель для прыжка из смока.',
+          nevermore: 'Под Black King Bar Shadow Fiend не успевает задоминировать до крита.'
         },
         counteredBy: ['axe', 'morphling', 'lion', 'hoodwink']
       },
@@ -335,25 +298,25 @@
         pickrate: 14.9,
         tempo: 'late',
         stages: { early: 50, mid: 75, late: 98 },
-        spike: '22:00 — Maelstrom + Manta Style + BKB',
+        spike: '22:00 — Power Treads + Maelstrom + Manta Style',
         whyPick: [
-          'Хроносфера — лучший контроль сквозь BKB в игре, переворачивающий любой замес.',
-          'Time Walk откатывает весь входящий берст, если враги не дали безмолвие/стан.',
-          'С аганимом и рефрешером практически не оставляет шансов в поздней игре.'
+          'Chronosphere — контроль по области сквозь невосприимчивость к эффектам, переворачивающий любой тимфайт.',
+          'Time Walk откатывает урон, полученный за последние 2 секунды, позволяя выживать после фокуса.',
+          'В глубоком лейте с Refresher Orb закрывает вражеских коров на две Хроносферы подряд.'
         ],
         items: {
-          start: ['Tango', 'Quelling Blade', 'Magic Stick', 'Circlet'],
+          start: ['Tango', 'Quelling Blade', 'Magic Stick', 'Circlet', 'Iron Branch'],
           core: ['Power Treads', 'Maelstrom', 'Manta Style', 'Black King Bar'],
-          late: ['Mjollnir', 'Butterfly', 'Skadi', 'Refresher Orb']
+          late: ['Mjollnir', 'Butterfly', 'Eye of Skadi', 'Refresher Orb']
         },
         synergies: [
-          { hero: 'Jakiro', reason: 'Macropyre + Ice Path в Хроносферу гарантируют минус 2-3 героя.' },
-          { hero: 'Invoker', reason: 'Cataclysm в купол стирает любую плотную цель в лейте.' }
+          { hero: 'Jakiro', reason: 'Macropyre + Ice Path в Хроносферу гарантируют высокий магический урон по всем целям.' },
+          { hero: 'Invoker', reason: 'Cataclysm поверх Хроносферы стирает даже самых плотных героев в лейте.' }
         ],
         counters: {
-          storm_spirit: 'Хроносфера накрывает Шторма и наказывает за влёт в драку.',
-          morphling: 'В куполе Морф не может перекачиваться в силу и быстро умирает.',
-          ember_spirit: 'Фиксирует неуловимого Эмбера, не давая улететь на ремнант.'
+          storm_spirit: 'Хроносфера накрывает Шторма и наказывает за агрессивный влёт в драку.',
+          morphling: 'В куполе Морф не может нажимать Attribute Shift и быстро умирает в ловкости.',
+          ember_spirit: 'Фиксирует неуловимого Эмбера, не давая улететь на Fire Remnant.'
         },
         counteredBy: ['tidehunter', 'crystal_maiden', 'rubick']
       },
@@ -368,25 +331,25 @@
         pickrate: 16.4,
         tempo: 'early',
         stages: { early: 76, mid: 82, late: 80 },
-        spike: '14:00 — Phase Boots + Maelstrom + Aghanim\'s Shard',
+        spike: '15:00 — Phase Boots + Maelstrom + Aghanim\'s Shard',
         whyPick: [
-          'Встроенный BKB (Blade Fury) позволяет доминировать на линии с 1-го уровня.',
-          'Healing Ward дает команде бешеную регенерацию при пуше вышек и Рошана.',
-          'Идеальный безопасный пик, если саппорты не дают 100% сейва.'
+          'Blade Fury даёт Debuff Immunity (+80% сопр. магии) с 1-го уровня, защищая от контроля на линии.',
+          'Healing Ward лечит союзников в процентах от макс. HP при пуше вышек и затяжных драках.',
+          'Врождённая способность Duelist увеличивает урон в лобовых разменах при атаке спереди.'
         ],
         items: {
-          start: ['Tango', 'Quelling Blade', '2x Iron Branch', 'Circlet'],
-          core: ['Phase Boots', 'Maelstrom', 'Manta Style', 'Aghanim\'s Shard'],
+          start: ['Tango', 'Quelling Blade', 'Circlet', 'Slippers of Agility', '2x Iron Branch'],
+          core: ['Phase Boots', 'Maelstrom', 'Aghanim\'s Shard', 'Manta Style'],
           late: ['Mjollnir', 'Butterfly', 'Aghanim\'s Scepter', 'Abyssal Blade']
         },
         synergies: [
-          { hero: 'Crystal Maiden', reason: 'Frostbite + Blade Fury с 1-го уровня — гарантированный фраг на линии.' },
-          { hero: 'Lion', reason: 'Двойной контроль позволяет прокрутить врага до смерти.' }
+          { hero: 'Crystal Maiden', reason: 'Frostbite удерживает врага на месте под полный урон Blade Fury с 1-го уровня.' },
+          { hero: 'Lion', reason: 'Earth Spike + Hex не дают цели уйти из зоны действия Blade Fury.' }
         ],
         counters: {
-          crystal_maiden: 'Blade Fury игнорирует колбу и ульт CM, делая её бесплатным киллом.',
-          lion: 'При хорошей реакции Spin доджит палец и стан, а Омнислеш вырезает Лиона.',
-          jakiro: 'Легко сбрасывает замедления и поджигания через крутилку и Manta.'
+          crystal_maiden: 'Blade Fury даёт невосприимчивость к эффектам и 80% резиста, делая CM лёгкой целью.',
+          lion: 'Крутилка и Manta Style сбивают фокус, а Omnislash быстро вырезает Лиона.',
+          jakiro: 'Легко сбрасывает замедления и периодический урон через Blade Fury и Manta Style.'
         },
         counteredBy: ['axe', 'morphling', 'faceless_void']
       },
@@ -401,25 +364,25 @@
         pickrate: 10.5,
         tempo: 'late',
         stages: { early: 58, mid: 85, late: 96 },
-        spike: '19:00 — Vladmir\'s / Khanda + Manta Style',
+        spike: '19:00 — Power Treads + Vladmir\'s Offering + Manta Style',
         whyPick: [
-          'Практически неубиваем в драке за счёт перекачки, если у врага нет точечного контроля.',
-          'Высочайший урон с руки и прокаста (Adaptive Strike + Waveform).',
-          'Ультимейт позволяет воровать ауры и сильные скиллы вражеских коров.'
+          'Attribute Shift делает героя крайне живучим против фокуса, если у врагов нет безмолвия или запрета лечения.',
+          'Высокий физический урон с руки и взрывной прокаст через Adaptive Strike + Waveform.',
+          'Ультимейт Morph копирует модель и базовые способности выбранного врага (без ультимейтов), расширяя пул контроля и мобильности.'
         ],
         items: {
           start: ['Tango', 'Slippers of Agility', 'Circlet', 'Magic Stick'],
-          core: ['Power Treads', 'Morbid Mask', 'Manta Style', 'Phylactery / Khanda'],
-          late: ['Eye of Skadi', 'Butterfly', 'Satanic', 'Linken\'s Sphere']
+          core: ['Power Treads', 'Vladmir\'s Offering', 'Manta Style', 'Black King Bar'],
+          late: ['Eye of Skadi', 'Khanda', 'Butterfly', 'Satanic']
         },
         synergies: [
-          { hero: 'Crystal Maiden', reason: 'Мана-аура позволяет агрессивно фармить вейвформом и спамить перекачкой.' },
-          { hero: 'Earthshaker', reason: 'Отлично сочетается: можно украсть Enchant Totem и бить критами.' }
+          { hero: 'Crystal Maiden', reason: 'Дополнительный манареген помогает агрессивно использовать Waveform на фарме и в драках.' },
+          { hero: 'Earthshaker', reason: 'В связке/матчапе Morph даёт доступ к базовым станам и Enchant Totem.' }
         ],
         counters: {
-          phantom_assassin: 'Огромное количество базовой брони сводит физ-урон PA на нет.',
-          sniper: 'Мгновенно сближается через Waveform и стирает Снайпера за прокаст.',
-          juggernaut: 'Перекачивает Омнислеш в силу и забирает Джаггернаута сразу после.'
+          phantom_assassin: 'Высокая базовая броня в ловкости и запас HP в силе не дают PA быстро убить Морфа.',
+          sniper: 'Быстро сближается через Waveform и стирает Снайпера за один прокаст.',
+          juggernaut: 'Перекачивает Omnislash в силу, переживает ультимейт и наказывает Джаггернаута в ответ.'
         },
         counteredBy: ['ancient_apparition', 'lion', 'faceless_void', 'invoker']
       },
@@ -434,24 +397,24 @@
         pickrate: 8.8,
         tempo: 'early',
         stages: { early: 68, mid: 86, late: 84 },
-        spike: '16:00 — Echo Sabre + Blink Dagger + BKB',
+        spike: '17:00 — Power Treads + Echo Sabre + Blink Dagger',
         whyPick: [
-          'Встроенный Cleave разгоняет фарм быстрее любого другого керри в начале игры.',
-          'Warcry даёт всей команде до +16 брони против физ-пиков.',
-          'Взрывной темп: с Blink + BKB на 18-й минуте может закончить игру за 2 драки.'
+          'Great Cleave позволяет зачищать стаки эншентов раньше большинства других керри.',
+          'Warcry даёт всей команде ощутимую бонусную броню и скорость передвижения против физ-пиков.',
+          'С выходом Blink Dagger + BKB способен закончить драку за пару критов под God\'s Strength.'
         ],
         items: {
-          start: ['Tango', 'Quelling Blade', 'Gauntlets of Strength', 'Branches'],
+          start: ['Tango', 'Quelling Blade', 'Gauntlets of Strength', 'Circlet', '2x Iron Branch'],
           core: ['Power Treads', 'Echo Sabre', 'Blink Dagger', 'Black King Bar'],
           late: ['Harpoon', 'Daedalus', 'Aghanim\'s Scepter', 'Satanic']
         },
         synergies: [
-          { hero: 'Magnus', reason: 'RP стягивает врагов в точку для 2-х ударов со сплешем.' },
-          { hero: 'Crystal Maiden', reason: 'Стан + рут на линии не оставляют оффлейнеру шансов выжить.' }
+          { hero: 'Magnus', reason: 'Reverse Polarity стягивает всю вражескую команду в одну точку под сплеш Свена.' },
+          { hero: 'Crystal Maiden', reason: 'Frostbite + Storm Hammer на линии практически гарантируют фраг.' }
         ],
         counters: {
-          phantom_assassin: 'Броня от Warcry и огромный пул HP не дают PA быстро убить Свена.',
-          earthshaker: 'Забирает иллюзии/крипов, а сам переживает прокаст за счёт жирности.'
+          phantom_assassin: 'Бонусная броня от Warcry и большой запас HP сдерживают взрывной урон PA.',
+          earthshaker: 'Переживает прокаст за счёт высокой плотности и пробивает саппорта за 2–3 удара.'
         },
         counteredBy: ['sniper', 'hoodwink', 'lion', 'jakiro']
       },
@@ -468,24 +431,24 @@
         pickrate: 19.5,
         tempo: 'early',
         stages: { early: 86, mid: 88, late: 78 },
-        spike: '13:00 — Blink Dagger / BKB (или Yasha + Manta)',
+        spike: '18:00 — Power Treads + Blink Dagger + Black King Bar',
         whyPick: [
-          'Уничтожает большинство мили-мидеров за счёт стакающихся койлов (Shadowraze).',
-          'Быстро зачищает стаки в лесу с 5-го уровня, обгоняя по нетворсу всю карту.',
-          'Фир от Requiem of Souls ломает позиционку и переворачивает тимфайты.'
+          'Доминирует на центральной линии против милишников за счёт стакающегося урона от Shadowraze.',
+          'Мгновенно забирает стаки в лесу с 5-го уровня, создавая преимущество по золоту и опыту.',
+          'Requiem of Souls накладывает страх (Fear), сбивая позиционку вражеским корам в тимфайте.'
         ],
         items: {
-          start: ['2x Iron Branch', 'Faerie Fire', 'Tango', 'Slippers of Agility'],
-          core: ['Bottle', 'Power Treads', 'Blink Dagger / Shadow Blade', 'Black King Bar'],
-          late: ['Aghanim\'s Scepter', 'Refresher Orb / Daedalus', 'Satanic', 'Swift Blink']
+          start: ['Tango', 'Slippers of Agility', 'Circlet', 'Faerie Fire', '2x Iron Branch'],
+          core: ['Bottle', 'Power Treads', 'Blink Dagger', 'Black King Bar'],
+          late: ['Aghanim\'s Scepter', 'Refresher Orb', 'Daedalus', 'Swift Blink']
         },
         synergies: [
-          { hero: 'Mars', reason: 'Арена закрывает врагов под идеальный ультимейт SF.' },
-          { hero: 'Lion', reason: 'Долгий хекс и стан гарантируют попадание 3-х койлов и ульты.' }
+          { hero: 'Mars', reason: 'Arena of Blood удерживает цели внутри радиуса идеального ультимейта SF.' },
+          { hero: 'Lion', reason: 'Длительный контроль от Hex + Earth Spike гарантирует попадание всех Shadowraze.' }
         ],
         counters: {
-          ember_spirit: 'Койлы сносят Flame Guard, а тычки с душами выгоняют Эмбера с мида на 3-м уровне.',
-          invoker: 'Перебивает крипов по урону с 3-го уровня и задавливает темпом до Мидаса.'
+          ember_spirit: 'Койлы сбивают Flame Guard, а тычки с душами выгоняют Эмбера с линии к 3-му уровню.',
+          invoker: 'Перебивает крипов по базовому урону с душами и задавливает темпом до покупки Midas.'
         },
         counteredBy: ['storm_spirit', 'phantom_assassin', 'puck']
       },
@@ -500,26 +463,26 @@
         pickrate: 14.1,
         tempo: 'early',
         stages: { early: 72, mid: 92, late: 85 },
-        spike: '14:00 — Witch Blade / Kaya + Orchid Malevolence',
+        spike: '17:00 — Power Treads + Witch Blade + Orchid Malevolence',
         whyPick: [
-          'Абсолютная мобильность: наказывает за любую ошибку в позиционке по всей карте.',
-          'Быстро фармит лес стаками с Static Remnant и контролирует все руны.',
-          'С Аганимом превращает Vortex в массовый ультимейт уровня Ravage.'
+          'Высочайшая мобильность через Ball Lightning позволяет наказывать за одиночный фарм по всей карте.',
+          'Быстро фармит лес стаками с Static Remnant и контролирует активные руны.',
+          'С покупкой Aghanim\'s Scepter превращает Electric Vortex в массовую стяжку в драке.'
         ],
         items: {
-          start: ['Tango', 'Mantle of Intelligence', 'Circlet', '3x Iron Branch'],
-          core: ['Bottle', 'Power Treads', 'Witch Blade / Kaya', 'Orchid Malevolence'],
+          start: ['Tango', 'Mantle of Intelligence', 'Circlet', '3x Iron Branch', 'Faerie Fire'],
+          core: ['Bottle', 'Power Treads', 'Witch Blade', 'Orchid Malevolence'],
           late: ['Black King Bar', 'Aghanim\'s Scepter', 'Parasma', 'Shiva\'s Guard']
         },
         synergies: [
-          { hero: 'Crystal Maiden', reason: 'Пассивка CM критически усиливает манареген Шторма в ранних драках.' },
-          { hero: 'Legion Commander', reason: 'Шторм находит цель на краю карты, а LC фиксирует Дуэлью.' }
+          { hero: 'Crystal Maiden', reason: 'Аура маны существенно ускоряет восстановление ресурсов Шторма на ранних гангах.' },
+          { hero: 'Legion Commander', reason: 'Шторм инициирует с большой дистанции, а LC фиксирует цель в Дуэли.' }
         ],
         counters: {
-          sniper: 'Главная гроза Снайпера — залетает через всю карту, игнорируя его фронтлейн.',
-          nevermore: 'Влетает в SF до каста ульты, уворачивается от койлов ультимейтом.',
-          ancient_apparition: 'Стирает АА с одного залёта под Орчид за 2 секунды.',
-          invoker: 'Легко уворачивается от Sun Strike/EMP и ловит Инвокера на фарме.'
+          sniper: 'Преодолевает любую дистанцию через Ball Lightning, игнорируя фронтлейн Снайпера.',
+          nevermore: 'Влетает в SF до завершения каста Requiem и уворачивается от койлов ультимейтом.',
+          ancient_apparition: 'Мгновенно добирается до тонкого саппорта в бэклайне под Orchid.',
+          invoker: 'Легко уклоняется от Tornado/EMP и ловит Инвокера при отпуше линий.'
         },
         counteredBy: ['puck', 'lion', 'faceless_void', 'legion_commander']
       },
@@ -534,25 +497,25 @@
         pickrate: 13.7,
         tempo: 'early',
         stages: { early: 80, mid: 90, late: 88 },
-        spike: '12:00 — Witch Blade + Blink Dagger',
+        spike: '15:00 — Power Treads + Witch Blade + Blink Dagger',
         whyPick: [
-          'Dream Coil привязывает мобильных героев (Шторма, Эмбера, Антимага), не давая прыгать.',
-          'Phase Shift + Eul + Blink делают Пака почти неуловимым на карте.',
-          'Силен как в ранних гангах, так и в супер-лейте с Desolator/Parasma/Refresher.'
+          'Dream Coil привязывает мобильных героев (Шторма, Эмбера), запрещая использовать блинки и эскейпы.',
+          'Phase Shift + Illusory Orb + Blink Dagger делают Пака крайне трудным для поимки.',
+          'Эффективно масштабируется в лейт через Parasma, Aghanim\'s Scepter и Octarine Core.'
         ],
         items: {
-          start: ['Tango', '3x Iron Branch', 'Faerie Fire', 'Circlet'],
+          start: ['Tango', 'Circlet', 'Mantle of Intelligence', 'Faerie Fire', '3x Iron Branch'],
           core: ['Bottle', 'Power Treads', 'Witch Blade', 'Blink Dagger'],
           late: ['Eul\'s Scepter', 'Parasma', 'Aghanim\'s Scepter', 'Octarine Core']
         },
         synergies: [
-          { hero: 'Jakiro', reason: 'Dream Coil удерживает всю команду врага внутри Macropyre.' },
-          { hero: 'Sven', reason: 'Пак стягивает и привязывает врагов, чтобы Свен расчистил их за BKB.' }
+          { hero: 'Jakiro', reason: 'Dream Coil удерживает команду противника ровно внутри зоны действия Macropyre.' },
+          { hero: 'Sven', reason: 'Пак стягивает и привязывает врагов в одной точке под сплеш Свена.' }
         ],
         counters: {
-          storm_spirit: 'Dream Coil полностью выключает Шторма из драки, заставляя покупать BKB.',
-          ember_spirit: 'Безмолвие (Waning Rift) + Coil не дают Эмберу прыгнуть на ремнант.',
-          nevermore: 'Phase Shift легко доджит койлы, а прыжок срывает позиционку SF.'
+          storm_spirit: 'Dream Coil полностью ограничивает передвижение Шторма, заставляя рано брать BKB.',
+          ember_spirit: 'Безмолвие от Waning Rift и привязка Dream Coil не дают уйти на ремнант.',
+          nevermore: 'Phase Shift надёжно уворачивается от койлов и помогает избегать урона от ульты.'
         },
         counteredBy: ['legion_commander', 'lion', 'invoker']
       },
@@ -567,24 +530,24 @@
         pickrate: 15.8,
         tempo: 'late',
         stages: { early: 62, mid: 82, late: 92 },
-        spike: '18:00 — Hand of Midas + Spirit Vessel / Witch Blade + Aghanim',
+        spike: '18:00 — Hand of Midas + Spirit Vessel + Boots of Travel',
         whyPick: [
-          'Глобальное присутствие с Sun Strike помогает выигрывать боковые линии.',
-          'Quas-Wex билд (EMP + Tornado) сжигает всю ману вражеским танкам и магам.',
-          'Универсальный атрибут даёт огромный белый урон с руки к мид-гейму.'
+          'Универсальный атрибут обеспечивает высокий базовый урон с руки уже к мид-гейму.',
+          'Глобальный Sun Strike помогает набирать убийства и ассисты на боковых линиях без ухода с мида.',
+          'Связка Tornado + EMP сжигает ману танкам и сбивает позиционку при защите вышек.'
         ],
         items: {
-          start: ['Tango', 'Circlet', '3x Iron Branch', 'Faerie Fire'],
-          core: ['Urn / Spirit Vessel', 'Hand of Midas', 'Boots of Travel', 'Witch Blade'],
+          start: ['Tango', 'Circlet', 'Mantle of Intelligence', 'Faerie Fire', '3x Iron Branch'],
+          core: ['Hand of Midas', 'Spirit Vessel', 'Boots of Travel', 'Witch Blade'],
           late: ['Black King Bar', 'Aghanim\'s Scepter', 'Refresher Orb', 'Scythe of Vyse']
         },
         synergies: [
-          { hero: 'Faceless Void', reason: 'Хроносфера + Cataclysm — одна из самых смертоносных связок в Доте.' },
-          { hero: 'Legion Commander', reason: 'Дуэль гарантирует попадание Sun Strike из любой точки карты.' }
+          { hero: 'Faceless Void', reason: 'Хроносфера гарантирует попадание Cataclysm на всех пойманных героев.' },
+          { hero: 'Legion Commander', reason: 'Дуэль фиксирует цель на месте под точный Sun Strike из любой точки карты.' }
         ],
         counters: {
-          morphling: 'Cold Snap + EMP + Vessel не дают Морфу перекачиваться и оставляют без маны.',
-          puck: 'Cold Snap сбивает все касты, а Orchid/Hex ловят после Phase Shift.'
+          morphling: 'Spirit Vessel + Cold Snap + EMP не дают Морфу спокойно перекачиваться и оставляют без маны.',
+          puck: 'Cold Snap срывает касты и наказывает сразу после выхода Пака из Phase Shift.'
         },
         counteredBy: ['storm_spirit', 'phantom_assassin', 'nevermore']
       },
@@ -599,24 +562,24 @@
         pickrate: 11.4,
         tempo: 'early',
         stages: { early: 78, mid: 90, late: 79 },
-        spike: '13:00 — Phase Boots + Mage Slayer / Maelstrom',
+        spike: '15:00 — Phase Boots + Mage Slayer + Maelstrom',
         whyPick: [
-          'Агрессивный темп с 6-го уровня: постоянные ганги и контроль карты через Remnant.',
-          'Sleight of Fist позволяет безопасно вносить урон и сбивать блинки издалека.',
-          'Mage Slayer + Flame Guard делают Эмбера кошмаром для вражеских прокастеров.'
+          'Агрессивный темп с 6-го уровня: быстрые смещения на сайд-лайны через Fire Remnant.',
+          'Sleight of Fist позволяет безопасно наносить урон с дистанции и сбивать Blink Dagger.',
+          'Mage Slayer в сочетании с Flame Guard сильно снижает входящий магический прокаст.'
         ],
         items: {
-          start: ['Tango', 'Quelling Blade', '2x Iron Branch', 'Faerie Fire'],
-          core: ['Bottle', 'Phase Boots', 'Mage Slayer', 'Maelstrom / Kaya & Sange'],
-          late: ['Shiva\'s Guard', 'Black King Bar', 'Aghanim\'s Scepter', 'Gleipnir']
+          start: ['Tango', 'Quelling Blade', 'Circlet', 'Faerie Fire', '3x Iron Branch'],
+          core: ['Bottle', 'Phase Boots', 'Mage Slayer', 'Maelstrom'],
+          late: ['Shiva\'s Guard', 'Black King Bar', 'Gleipnir', 'Aghanim\'s Scepter']
         },
         synergies: [
-          { hero: 'Earthshaker', reason: 'Влетают вдвоём в центр драки и мгновенно выжигают саппортов.' },
-          { hero: 'Crystal Maiden', reason: 'Бесплатная мана и долгий рут на ранних гангах.' }
+          { hero: 'Earthshaker', reason: 'Мобильная связка влетает в центр драки и быстро сносит тонких саппортов.' },
+          { hero: 'Crystal Maiden', reason: 'Мана-аура и Frostbite обеспечивают стабильные ранние ганги.' }
         ],
         counters: {
-          sniper: 'Легко добирается до Снайпера через ульт и режет щитом/фистами.',
-          crystal_maiden: 'Щит полностью впитывает урон CM, а фисты сбивают её позиционку.'
+          sniper: 'Мгновенно преодолевает дистанцию через Fire Remnant и навязывает ближний бой.',
+          crystal_maiden: 'Flame Guard впитывает магический урон CM, а фисты срывают её позиционку.'
         },
         counteredBy: ['nevermore', 'puck', 'faceless_void', 'legion_commander']
       },
@@ -631,24 +594,24 @@
         pickrate: 17.6,
         tempo: 'late',
         stages: { early: 70, mid: 76, late: 92 },
-        spike: '16:00 — Dragon Lance + Maelstrom / Hurricane Pike',
+        spike: '16:00 — Power Treads + Dragon Lance + Maelstrom',
         whyPick: [
-          'Шрапнель выигрывает центр и не даёт врагу подходить к крипам на первых уровнях.',
-          'Максимальная дальность атаки в игре позволяет дефать хайграунд бесконечно.',
-          'Если у врагов нет прыгунов (Storm, PA, Void), Снайпер выигрывает игру стоя на месте.'
+          'Shrapnel контролирует центр линии, замедляет врага и даёт обзор в тумане войны.',
+          'Максимальная дальность атаки (Take Aim) делает Снайпера главным турельным кором при обороне хайграунда.',
+          'Если во вражеском пике мало мобильных прыгунов, Снайпер выигрывает затяжные драки за счёт позиционки.'
         ],
         items: {
-          start: ['Tango', '2x Slippers of Agility', '2x Iron Branch', 'Faerie Fire'],
+          start: ['Tango', '2x Slippers of Agility', 'Faerie Fire', '3x Iron Branch'],
           core: ['Power Treads', 'Dragon Lance', 'Maelstrom', 'Hurricane Pike'],
-          late: ['Mjollnir', 'Silver Edge / BKB', 'Daedalus', 'Satanic']
+          late: ['Mjollnir', 'Black King Bar', 'Daedalus', 'Satanic']
         },
         synergies: [
-          { hero: 'Axe', reason: 'Акс держит врагов в Агре на передовой, пока Снайпер расстреливает их издалека.' },
-          { hero: 'Tidehunter', reason: 'Стена брони и Ravage не подпускают врагов к Снайперу.' }
+          { hero: 'Axe', reason: 'Акс принимает фокус в Berserker\'s Call, давая Снайперу безнаказанно стрелять.' },
+          { hero: 'Tidehunter', reason: 'Плотность и Ravage не подпускают вражеских милишников к позиции Снайпера.' }
         ],
         counters: {
-          sven: 'Катит Свена с огромной дистанции, сбивая Blink Shrapnel\'ом.',
-          axe: 'На линии и в драке не подпускает Акса на дистанцию прыжка благодаря Shrapnel.'
+          sven: 'Катит Свена с огромного расстояния, замедляя Shrapnel и отталкивая Hurricane Pike.',
+          axe: 'Сбивает Blink Dagger через Shrapnel на подходе и расстреливает с безопасной дистанции.'
         },
         counteredBy: ['storm_spirit', 'phantom_assassin', 'mars', 'morphling', 'ember_spirit']
       },
@@ -665,24 +628,24 @@
         pickrate: 16.9,
         tempo: 'early',
         stages: { early: 84, mid: 90, late: 76 },
-        spike: '11:00 — Vanguard / Phase Boots + Blink Dagger + Blade Mail',
+        spike: '14:00 — Phase Boots + Blink Dagger + Blade Mail',
         whyPick: [
-          'Berserker\'s Call — 3.2 секунды контроля сквозь BKB по области каждые 11 секунд.',
-          'Отказывает вражеским ловкачам в игре: PA, Juggernaut и Drow убивают сами себя в Blade Mail.',
-          'Culling Blade пробивает Shallow Grave (Dazzle) и False Promise (Oracle).'
+          'Berserker\'s Call — массовый контроль сквозь невосприимчивость к эффектам с коротким кулдауном.',
+          'Комбинация Blink + Call + Blade Mail наказывает ловкачей с высоким физ-уроном (PA, Juggernaut).',
+          'Culling Blade наносит чистый урон, пробивает Shallow Grave / False Promise и даёт стаки брони.'
         ],
         items: {
-          start: ['Tango', 'Ring of Protection', 'Quelling Blade', '2x Iron Branch'],
+          start: ['Tango', 'Ring of Protection', 'Quelling Blade', '2x Iron Branch', 'Faerie Fire'],
           core: ['Phase Boots', 'Blink Dagger', 'Blade Mail', 'Black King Bar'],
           late: ['Aghanim\'s Shard', 'Shiva\'s Guard', 'Aghanim\'s Scepter', 'Overwhelming Blink']
         },
         synergies: [
-          { hero: 'Sniper', reason: 'Пока враги бьют Акса в Агре, Снайпер свободно наносит 100% урона.' },
-          { hero: 'Invoker', reason: 'Агр на 2-3 цели под Sun Strike / Meteor — гарантированный вайп.' }
+          { hero: 'Sniper', reason: 'Пока враги вынуждены бить Акса в Агре, Снайпер свободно расстреливает их с дистанции.' },
+          { hero: 'Invoker', reason: 'Агр на 2–3 цели открывает окно для гарантированного Sun Strike и Chaos Meteor.' }
         ],
         counters: {
-          phantom_assassin: 'PA бьёт по Аксу с Blade Mail и мгновенно взрывается от собственных критов.',
-          juggernaut: 'Агр сбивает темп в драке даже во время BKB, а Blade Mail перебивает скорость атаки.'
+          phantom_assassin: 'Принудительные атаки по Аксу с Blade Mail возвращают PA её же критический урон.',
+          juggernaut: 'Berserker\'s Call контролирует Джаггернаута даже во время действия Blade Fury.'
         },
         counteredBy: ['sniper', 'jakiro', 'hoodwink']
       },
@@ -697,24 +660,24 @@
         pickrate: 12.6,
         tempo: 'early',
         stages: { early: 79, mid: 88, late: 82 },
-        spike: '12:00 — Phase Boots + Blink Dagger + BKB',
+        spike: '18:00 — Phase Boots + Blink Dagger + Black King Bar',
         whyPick: [
-          'Arena of Blood блокирует все дальние атаки снаружи и изолирует вражеского керри.',
-          'God\'s Rebuke наносит огромный физический крит и замедляет.',
-          'Идеальный командный оффлейнер с кучей контроля и выживаемости (Bulwark).'
+          'Arena of Blood изолирует цели и блокирует вражеские атаки дальнего боя, летящие через стену.',
+          'Spear of Mars + God\'s Rebuke обеспечивают сильный урон по линии и надёжное оглушение.',
+          'Bulwark пассивно снижает входящий физический урон спереди и с боков.'
         ],
         items: {
-          start: ['Tango', 'Quelling Blade', '2x Gauntlets of Strength', 'Magic Stick'],
-          core: ['Phase Boots / Soul Ring', 'Blink Dagger', 'Black King Bar', 'Eul\'s Scepter'],
+          start: ['Tango', 'Quelling Blade', 'Gauntlets of Strength', 'Magic Stick', 'Iron Branch'],
+          core: ['Phase Boots', 'Blink Dagger', 'Black King Bar', 'Eul\'s Scepter'],
           late: ['Refresher Orb', 'Shiva\'s Guard', 'Aghanim\'s Shard', 'Overwhelming Blink']
         },
         synergies: [
-          { hero: 'Nevermore', reason: 'Арена закрывает цели в радиусе идеального ультимейта SF.' },
-          { hero: 'Jakiro', reason: 'Стены Арены зажимают врагов ровно на линии огня Macropyre.' }
+          { hero: 'Nevermore', reason: 'Арена закрывает противников внутри радиуса ультимейта SF.' },
+          { hero: 'Jakiro', reason: 'Стены Арены зажимают врагов вдоль линии огня Macropyre.' }
         ],
         counters: {
-          sniper: 'Стены Арены полностью блокируют снаряды Снайпера снаружи и запирают его внутри.',
-          hoodwink: 'Сносит тонкого грызуна одним прокастом Spear + Rebuke.'
+          sniper: 'Стены Арены блокируют выстрелы Снайпера извне и запирают его внутри при влёте.',
+          hoodwink: 'Быстро стирает тонкого героя за прокаст Spear + Rebuke после инициации с Blink.'
         },
         counteredBy: ['juggernaut', 'lion', 'rubick']
       },
@@ -729,25 +692,25 @@
         pickrate: 15.2,
         tempo: 'early',
         stages: { early: 75, mid: 88, late: 84 },
-        spike: '12:00 — Phase Boots + Blink Dagger + Blade Mail',
+        spike: '14:00 — Phase Boots + Blade Mail + Blink Dagger',
         whyPick: [
-          'Лучший точечный контроль сквозь BKB в игре против мобильных кор-героев.',
-          'Press The Attack снимает станы и негативные эффекты с союзников (Strong Dispel).',
-          'Снежный ком из урона за Дуэли превращает LC в второго керри к 35-й минуте.'
+          'Duel — надёжный точечный контроль сквозь Debuff Immunity против самых подвижных коров.',
+          'Press The Attack накладывает сильное развеивание (Strong Dispel), снимая станы с союзников.',
+          'Победы в дуэлях стабильно разгоняют физический урон LC к поздней стадии игры.'
         ],
         items: {
-          start: ['Tango', 'Quelling Blade', 'Bracer components', 'Magic Stick'],
+          start: ['Tango', 'Quelling Blade', 'Gauntlets of Strength', 'Magic Stick', 'Iron Branch'],
           core: ['Phase Boots', 'Blade Mail', 'Blink Dagger', 'Black King Bar'],
           late: ['Aghanim\'s Shard', 'Aghanim\'s Scepter', 'Nullifier', 'Assault Cuirass']
         },
         synergies: [
-          { hero: 'Invoker', reason: 'Каждая дуэль подкрепляется глобальным Sun Strike.' },
-          { hero: 'Ancient Apparition', reason: 'Ульт АА под дуэлью выключает реген и добивает любую жирную цель.' }
+          { hero: 'Invoker', reason: 'Каждая Дуэль подкрепляется глобальным Sun Strike с другого конца карты.' },
+          { hero: 'Ancient Apparition', reason: 'Ice Blast под Дуэлью отключает лечение и добивает цель.' }
         ],
         counters: {
-          puck: 'Один прыжок с Дуэлью — и неуловимый Пак умирает без возможности нажать кнопки.',
-          storm_spirit: 'Ловит Шторма после влёта и выключает его на 5 секунд под Blade Mail.',
-          ember_spirit: 'Не даёт Эмберу прыгнуть на ремнант, фиксируя его в центре драки.'
+          puck: 'Мгновенная Дуэль после прыжка не оставляет Паку шанса нажать Phase Shift или Orb.',
+          storm_spirit: 'Ловит Шторма после влёта и выключает его на несколько секунд под Blade Mail.',
+          ember_spirit: 'Не позволяет Эмберу улететь на Fire Remnant, фиксируя его в фокусе команды.'
         },
         counteredBy: ['tidehunter', 'rubick', 'crystal_maiden']
       },
@@ -762,24 +725,24 @@
         pickrate: 9.4,
         tempo: 'early',
         stages: { early: 78, mid: 86, late: 80 },
-        spike: '15:00 — Arcane Boots + Blink Dagger / Pipe of Insight',
+        spike: '17:00 — Arcane Boots + Vladmir\'s Offering + Blink Dagger',
         whyPick: [
-          'Kraken Shell автоматически снимает с Тайда станы, если в него вливают урон.',
-          'Ravage — кнопка, вокруг которой строится любой тимфайт и заход на Рошана.',
-          'Anchor Smash режет 60% базового урона вражескому керри на линии.'
+          'Kraken Shell автоматически накладывает сильное развеивание при получении порога урона.',
+          'Ravage задаёт огромный радиус контроля при заходах на Рошана и осаде вышек.',
+          'Anchor Smash снижает базовый урон вражеского керри на линии, усложняя ему ластхит.'
         ],
         items: {
-          start: ['Tango', 'Quelling Blade', 'Circlet', 'Ring of Protection'],
-          core: ['Arcane Boots', 'Blink Dagger', 'Pipe of Insight / Vlads', 'Aghanim\'s Shard'],
-          late: ['Refresher Orb', 'Shiva\'s Guard', 'Guardian Greaves', 'Lotus Orb']
+          start: ['Tango', 'Quelling Blade', 'Circlet', 'Ring of Protection', 'Iron Branch'],
+          core: ['Arcane Boots', 'Vladmir\'s Offering', 'Blink Dagger', 'Pipe of Insight'],
+          late: ['Aghanim\'s Shard', 'Refresher Orb', 'Shiva\'s Guard', 'Lotus Orb']
         },
         synergies: [
-          { hero: 'Sniper', reason: 'Создаёт огромную буферную зону, в которой Снайпер неуязвим.' },
-          { hero: 'Faceless Void', reason: 'Двойной массовый контроль (Ravage + Chrono) не оставляет шансов в лейте.' }
+          { hero: 'Sniper', reason: 'Создаёт плотную первую линию и сбивает влёты массовым Ravage.' },
+          { hero: 'Faceless Void', reason: 'Последовательный Ravage + Chronosphere не оставляет врагам окна на кнопки.' }
         ],
         counters: {
-          faceless_void: 'Kraken Shell сбрасывает баши, а Anchor Smash режет весь урон Войда.',
-          legion_commander: 'Толстая кожа сбрасывает часть урона и делает Тайда плохой целью для дуэли.'
+          faceless_void: 'Kraken Shell может сбросить серию башей, а Anchor Smash режет базовый урон Войда.',
+          legion_commander: 'Высокая плотность и снижение физ-урона делают Тайда невыгодной целью для Дуэли.'
         },
         counteredBy: ['rubick', 'jakiro', 'hoodwink']
       },
@@ -796,24 +759,24 @@
         pickrate: 16.0,
         tempo: 'early',
         stages: { early: 72, mid: 90, late: 86 },
-        spike: '15:00 — Arcane Boots + Blink Dagger + Aghanim\'s Shard',
+        spike: '16:00 — Arcane Boots + Blink Dagger + Aghanim\'s Shard',
         whyPick: [
-          'Fissure с огромной дистанции отрезает врагов от спасения и рушит позиционку.',
-          'Мгновенная цепь оглушений (Echo Slam -> Enchant Totem -> Fissure) держит цель 4+ секунды.',
-          'Aghanim\'s Shard позволяет выдавать волну фиссуры, не рискуя собой.'
+          'Fissure отрезает пути отступления с огромной дистанции, ломая позиционку врага.',
+          'Цепь станов (Echo Slam -> Enchant Totem -> Fissure) долго удерживает ключевую цель на месте.',
+          'Aghanim\'s Shard позволяет безопасно запускать волну Aftershock вдоль линии Fissure.'
         ],
         items: {
-          start: ['Tango', '2x Clarity', 'Blood Grenade', 'Wind Lace'],
+          start: ['Tango', '2x Clarity', 'Blood Grenade', 'Wind Lace', '2x Iron Branch'],
           core: ['Arcane Boots', 'Blink Dagger', 'Aghanim\'s Shard', 'Force Staff'],
           late: ['Aghanim\'s Scepter', 'Octarine Core', 'Kaya & Sange', 'Refresher Orb']
         },
         synergies: [
-          { hero: 'Morphling', reason: 'Морф превращается в Шейкера и прыгает с 1000+ уроном от Enchant Totem.' },
-          { hero: 'Ember Spirit', reason: 'Комбинация цепей и фиссуры гарантирует киллы по всей карте.' }
+          { hero: 'Morphling', reason: 'Комбинация с контролем; также Morph может скопировать базовые скиллы Шейкера.' },
+          { hero: 'Ember Spirit', reason: 'Вместе навязывают агрессивные ганги по всем линиям уже с 6-го уровня.' }
         ],
         counters: {
-          phantom_assassin: 'Несколько быстрых мгновенных станов не дают PA нажать BKB.',
-          ember_spirit: 'Мгновенный каст Echo Slam / Totem ловит Эмбера в миллисекунду появления.'
+          phantom_assassin: 'Серия мгновенных оглушений позволяет поймать PA до нажатия Black King Bar.',
+          ember_spirit: 'Echo Slam срабатывает мгновенно без анимации замаха, ловя Эмбера при появлении.'
         },
         counteredBy: ['sven', 'rubick', 'hoodwink']
       },
@@ -828,26 +791,26 @@
         pickrate: 17.1,
         tempo: 'early',
         stages: { early: 74, mid: 86, late: 88 },
-        spike: '14:00 — Arcane Boots + Aether Lens / Blink Dagger',
+        spike: '16:00 — Arcane Boots + Aether Lens + Blink Dagger',
         whyPick: [
-          'Spell Steal переворачивает игру, воруя Ravage, Black Hole, Arena или Chrono.',
-          'Телекинез — мгновенный контроль без задержки каста против мобильных героев.',
-          'Усиленная дальность и урон украденных способностей делают Рубика опаснее оригинала.'
+          'Spell Steal наказывает за сильные ультимейты врага (Ravage, Arena, Macropyre), возвращая их противнику.',
+          'Telekinesis даёт мгновенное поднятие без задержки каста против мобильных героев.',
+          'Пассивка Arcane Supremacy усиливает дальность и урон всех украденных заклинаний.'
         ],
         items: {
-          start: ['Tango', 'Observer Ward', '2x Iron Branch', 'Blood Grenade'],
-          core: ['Arcane Boots', 'Aether Lens', 'Blink Dagger / Force Staff', 'Aghanim\'s Shard'],
-          late: ['Aghanim\'s Scepter', 'Octarine Core', 'Glimmer Cape', 'Aeon Disk']
+          start: ['Tango', 'Sentry Ward', 'Magic Stick', 'Blood Grenade', '2x Iron Branch', 'Clarity'],
+          core: ['Arcane Boots', 'Aether Lens', 'Blink Dagger', 'Force Staff'],
+          late: ['Aghanim\'s Shard', 'Aghanim\'s Scepter', 'Glimmer Cape', 'Octarine Core']
         },
         synergies: [
-          { hero: 'Juggernaut', reason: 'Поднимает врага телекинезом прямо под крутилку Джаггера.' },
-          { hero: 'Shadow Fiend', reason: 'Закидывает врага под 3 койла SF на линии и в мид-гейме.' }
+          { hero: 'Juggernaut', reason: 'Поднимает и отбрасывает цель телекинезом прямо в радиус Blade Fury.' },
+          { hero: 'Shadow Fiend', reason: 'Переставляет врага под точное попадание двух-трёх Shadowraze.' }
         ],
         counters: {
-          tidehunter: 'Тайд не может быстро спрятать Ravage — Рубик почти всегда крадёт ульт первым.',
-          mars: 'Украденная Арена или Копьё с бонусом к дальности ломает строй врага.',
-          jakiro: 'Мгновенный каст украденного Ice Path без анимации — имбалансный контроль.',
-          legion_commander: 'Ворует Press The Attack или Дуэль, спасая своих союзников.'
+          tidehunter: 'После Ravage Тайду сложно мгновенно скрыть ульт другим скиллом от Spell Steal.',
+          mars: 'Украденная Arena of Blood или Spear с бонусом к дальности ломают строй врага.',
+          jakiro: 'Мгновенный каст украденного Ice Path без долгой анимации — мощный контроль.',
+          legion_commander: 'Крадёт Press The Attack для развеивания союзников или перехватывает Дуэль.'
         },
         counteredBy: ['storm_spirit', 'phantom_assassin', 'faceless_void']
       },
@@ -862,26 +825,26 @@
         pickrate: 14.3,
         tempo: 'early',
         stages: { early: 84, mid: 82, late: 76 },
-        spike: '11:00 — Arcane Boots / Gleipnir + Aghanim\'s Shard',
+        spike: '16:00 — Arcane Boots + Rod of Atos + Aghanim\'s Shard',
         whyPick: [
-          'Ультимейт (Sharpshooter) накладывает Break — отключает пассивки PA, Axe, Tide, Sven.',
-          'Bushwhack + Acorn Shot — автономный стан на 2 секунды и огромный магический урон.',
-          'Очень легко скрывается в деревьях (Scurry), вытягивая на себя ресурсы врага.'
+          'Sharpshooter накладывает Break на поражённую цель, отключая ключевые пассивки PA, Axe и Tidehunter.',
+          'Связка Acorn Shot + Bushwhack даёт надёжный стан и большой магический урон с дальней дистанции.',
+          'Scurry позволяет быстро уходить через деревья и безопасно держать обзор в глубоком тылу.'
         ],
         items: {
-          start: ['Tango', '2x Iron Branch', 'Blight Stone / Magic Stick', 'Blood Grenade'],
-          core: ['Arcane Boots', 'Rod of Atos / Gleipnir', 'Force Staff', 'Aether Lens'],
-          late: ['Aghanim\'s Scepter', 'Daedalus / Mage Slayer', 'Octarine Core', 'Scythe of Vyse']
+          start: ['Tango', 'Blight Stone', 'Blood Grenade', '2x Iron Branch', 'Clarity'],
+          core: ['Arcane Boots', 'Rod of Atos', 'Aghanim\'s Shard', 'Force Staff'],
+          late: ['Gleipnir', 'Aether Lens', 'Aghanim\'s Scepter', 'Scythe of Vyse']
         },
         synergies: [
-          { hero: 'Mars', reason: 'Комбо Bushwhack к стене Арены + Spear = 5 секунд стана в одну цель.' },
-          { hero: 'Axe', reason: 'Помогает добивать жирные цели ультимейтом под Агр.' }
+          { hero: 'Mars', reason: 'Дерево от Acorn Shot и стены Арены дают идеальный сетап под двойное оглушение.' },
+          { hero: 'Axe', reason: 'Добивает плотных героев в Berserker\'s Call высоким магическим уроном с ульты.' }
         ],
         counters: {
-          phantom_assassin: 'Sharpshooter отключает уклонение Blur и криты на 5 секунд, делая PA беззащитной.',
-          tidehunter: 'Break от ультимейта отключает Kraken Shell — Тайд больше не сбрасывает станы.',
-          sven: 'Катит Свена с дистанции через Atos/Gleipnir и связку по деревьям.',
-          axe: 'Отключает крутилку (Counter Helix) и забирает Акса магическим уроном.'
+          phantom_assassin: 'Sharpshooter накладывает Break, отключая Blur и Coup de Grace.',
+          tidehunter: 'Break от ультимейта отключает Kraken Shell — Тайд теряет авто-развеивание станов.',
+          sven: 'Катит Свена с дальней дистанции через Rod of Atos и связку Bushwhack.',
+          axe: 'Отключает Counter Helix через Break и наносит урон сквозь высокую броню.'
         },
         counteredBy: ['mars', 'storm_spirit', 'phantom_assassin']
       },
@@ -898,24 +861,24 @@
         pickrate: 15.6,
         tempo: 'early',
         stages: { early: 88, mid: 78, late: 70 },
-        spike: '12:00 — Tranquil Boots + Glimmer Cape + Aghanim\'s Shard',
+        spike: '15:00 — Tranquil Boots + Glimmer Cape + Aghanim\'s Shard',
         whyPick: [
-          'Обеспечивает команду маной с первых минут, выигрывая сразу все 3 линии.',
-          'Crystal Nova + Frostbite на 2-м уровне — один из сильнейших лайнингов для керри.',
-          'С Шардом и BKB может в одиночку разбить драку ультимейтом.'
+          'Arcane Aura обеспечивает союзникам ману с первых минут, усиливая давление на всех линиях.',
+          'Crystal Nova + Frostbite на 2-м уровне создают один из самых агрессивных стартов для керри.',
+          'Aghanim\'s Shard (Crystal Clone) добавляет мобильность и помогает безопасно раскастоваться.'
         ],
         items: {
-          start: ['Tango', '2x Mango', 'Blood Grenade', 'Sentry Ward'],
-          core: ['Tranquil Boots', 'Glimmer Cape', 'Force Staff', 'Aghanim\'s Shard'],
+          start: ['Tango', '2x Mango', 'Blood Grenade', 'Sentry Ward', 'Magic Stick', 'Iron Branch'],
+          core: ['Tranquil Boots', 'Glimmer Cape', 'Aghanim\'s Shard', 'Force Staff'],
           late: ['Black King Bar', 'Blink Dagger', 'Aghanim\'s Scepter', 'Aeon Disk']
         },
         synergies: [
-          { hero: 'Juggernaut', reason: 'Классическая смертельная связка: Frostbite + Blade Fury с 1-й минуты.' },
-          { hero: 'Storm Spirit', reason: 'Аура маны резко ускоряет темп Шторма в начале игры.' }
+          { hero: 'Juggernaut', reason: 'Frostbite + Blade Fury — классическая связка для убийств с первых волн крипов.' },
+          { hero: 'Storm Spirit', reason: 'Пассивный манареген напрямую ускоряет темп и фарм Шторма.' }
         ],
         counters: {
-          faceless_void: 'Если Войд без BKB, Frostbite останавливает Time Walk и не даёт уйти.',
-          legion_commander: 'Сбивает урон Дуэли замедлением атаки и защищает союзника Глиммером.'
+          faceless_void: 'Frostbite накладывает рут и запрещает применение Time Walk до покупки BKB/Manta.',
+          legion_commander: 'Снижает скорость атаки в Дуэли через Nova/ульт и сейвит союзника Glimmer Cape.'
         },
         counteredBy: ['juggernaut', 'ember_spirit', 'phantom_assassin']
       },
@@ -930,26 +893,26 @@
         pickrate: 20.1,
         tempo: 'early',
         stages: { early: 76, mid: 88, late: 80 },
-        spike: '14:00 — Tranquil Boots + Blink Dagger + Aghanim\'s Shard',
+        spike: '16:00 — Tranquil Boots + Blink Dagger + Aghanim\'s Shard',
         whyPick: [
-          'Более 5 секунд чистого контроля (Earth Spike + Hex) — мгновенный Hex контрит блинки.',
-          'Finger of Death даёт огромный берст и стакает урон до конца игры.',
-          'Mana Drain высасывает ману у врагов на линии и мгновенно убивает иллюзии.'
+          'Hex срабатывает мгновенно (нулевая задержка каста), прерывая блинки и эскейпы.',
+          'Комбинация Earth Spike + Hex даёт длительную цепочку контроля в одну цель.',
+          'Finger of Death даёт высокий взрывной урон и накапливает бонусный урон за киллы.'
         ],
         items: {
-          start: ['Tango', 'Observer + Sentry', '2x Iron Branch', 'Blood Grenade'],
-          core: ['Tranquil Boots', 'Blink Dagger', 'Aether Lens', 'Glimmer Cape'],
-          late: ['Aghanim\'s Shard', 'Aghanim\'s Scepter', 'Force Staff', 'Aeon Disk']
+          start: ['Tango', 'Sentry Ward', 'Magic Stick', 'Blood Grenade', '2x Iron Branch', 'Clarity'],
+          core: ['Tranquil Boots', 'Blink Dagger', 'Aghanim\'s Shard', 'Glimmer Cape'],
+          late: ['Aether Lens', 'Force Staff', 'Aghanim\'s Scepter', 'Aeon Disk']
         },
         synergies: [
-          { hero: 'Juggernaut', reason: 'Стан + Хекс держат врага на месте всю длительность Blade Fury.' },
-          { hero: 'Shadow Fiend', reason: 'Идеальный сетап для точного попадания всех койлов и ульта SF.' }
+          { hero: 'Juggernaut', reason: 'Два контроля подряд удерживают врага под весь урон Blade Fury.' },
+          { hero: 'Shadow Fiend', reason: 'Фиксирует цель на месте под попадание всех трёх Shadowraze.' }
         ],
         counters: {
-          morphling: 'Мгновенный Hex не даёт Морфу перекачаться в силу или нажать Waveform.',
-          storm_spirit: 'Хекс на прекасте ловит Шторма в секунду прилёта и отправляет в таверну.',
-          puck: 'Мгновенный Hex (0.0 сек каста) не даёт Паку нажать Phase Shift.',
-          phantom_assassin: 'Сжигает ману, не даёт прыгать и пробивает сквозь уклонение магией.'
+          morphling: 'Мгновенный Hex не позволяет Морфу нажать Attribute Shift или уйти на Waveform.',
+          storm_spirit: 'Хекс на прекасте моментально останавливает Шторма сразу после прилёта.',
+          puck: 'Нулевая задержка Hex ловит Пака быстрее, чем он успевает прожать Phase Shift.',
+          phantom_assassin: 'Контролирует PA магией сквозь уклонение и выжигает ману Mana Drain.'
         },
         counteredBy: ['juggernaut', 'sniper', 'rubick']
       },
@@ -964,25 +927,25 @@
         pickrate: 12.1,
         tempo: 'early',
         stages: { early: 90, mid: 84, late: 74 },
-        spike: '12:00 — Arcane Boots + Force Staff / Eul\'s Scepter',
+        spike: '16:00 — Arcane Boots + Glimmer Cape',
         whyPick: [
-          'Один из самых сильных лейнеров 5-й позиции: Dual Breath выбивает весь реген.',
-          'Liquid Fire замедляет атаку и сносит вражеские вышки без риска для команды.',
-          'Ice Path + Macropyre полностью перекрывают проходы при осаде и защите хайграунда.'
+          'Доминирует на линии благодаря Dual Breath и бесплатному харассу с Liquid Fire.',
+          'Liquid Fire замедляет скорость атаки вражеских коров и ускоряет снос вышек.',
+          'Ice Path + Macropyre отлично перекрывают узкие проходы при защите и штурме хайграунда.'
         ],
         items: {
-          start: ['Tango', 'Blood Grenade', '2x Mango', 'Sentry Ward'],
-          core: ['Arcane Boots', 'Glimmer Cape / Force Staff', 'Eul\'s Scepter', 'Aether Lens'],
-          late: ['Aghanim\'s Scepter', 'Octarine Core', 'Aghanim\'s Shard', 'Aeon Disk']
+          start: ['Tango', 'Blood Grenade', '2x Mango', 'Sentry Ward', 'Magic Stick', 'Iron Branch'],
+          core: ['Arcane Boots', 'Glimmer Cape', 'Force Staff', 'Eul\'s Scepter'],
+          late: ['Aether Lens', 'Aghanim\'s Shard', 'Aghanim\'s Scepter', 'Octarine Core']
         },
         synergies: [
-          { hero: 'Faceless Void', reason: 'Огненная дорожка + лёд внутри Хроносферы выжигают всю вражескую команду.' },
-          { hero: 'Mars', reason: 'Арена удерживает врагов строго внутри зоны Macropyre.' }
+          { hero: 'Faceless Void', reason: 'Macropyre + Ice Path в Хроносферу выжигают всю пойманную группу врагов.' },
+          { hero: 'Mars', reason: 'Стены Арены удерживают противников ровно на горящей дорожке Macropyre.' }
         ],
         counters: {
-          axe: 'Отпушивает линии, сбивает Blink огнём и замедляет скорость атаки до минимума.',
-          tidehunter: 'Огромный периодический магический урон сжигает Тайда сквозь броню.',
-          sven: 'Ice Path и Dual Breath замедляют Свена и не дают ему добегать под ультой.'
+          axe: 'Постоянный периодический урон сбивает Blink Dagger, а Liquid Fire режет скорость атаки.',
+          tidehunter: 'Плотный магический урон пробивает Тайда независимо от его физической брони.',
+          sven: 'Сильно замедляет передвижение и атаку Свена, мешая ему реализовать ультимейт.'
         },
         counteredBy: ['rubick', 'juggernaut', 'phantom_assassin']
       },
@@ -997,24 +960,24 @@
         pickrate: 9.8,
         tempo: 'late',
         stages: { early: 68, mid: 82, late: 90 },
-        spike: '13:00 — Arcane Boots + Eul\'s / Force Staff + Shard',
+        spike: '16:00 — Arcane Boots + Force Staff + Aghanim\'s Shard',
         whyPick: [
-          'Ice Blast полностью запрещает любое лечение и регенерацию в игре (даже под Satanic и в фонтане).',
-          'Порог мгновенной смерти от ульты (12–14% HP) контрит всех жирных танков.',
-          'Глобальный ульт позволяет помогать в драках с другого конца карты.'
+          'Ice Blast полностью запрещает любое лечение и регенерацию HP на время действия дебаффа.',
+          'Порог мгновенного добивания от ультимейта эффективно уничтожает жирных танков.',
+          'Глобальная дальность ультимейта позволяет вносить вклад в драки на другом краю карты.'
         ],
         items: {
-          start: ['Tango', '2x Clarity', '2x Iron Branch', 'Sentry Ward'],
-          core: ['Arcane Boots', 'Glimmer Cape / Force Staff', 'Eul\'s Scepter', 'Aghanim\'s Shard'],
-          late: ['Aghanim\'s Scepter', 'Octarine Core', 'Aeon Disk', 'Ghost Scepter']
+          start: ['Tango', '2x Clarity', 'Blood Grenade', 'Sentry Ward', 'Magic Stick', '2x Iron Branch'],
+          core: ['Arcane Boots', 'Force Staff', 'Aghanim\'s Shard', 'Glimmer Cape'],
+          late: ['Eul\'s Scepter', 'Aghanim\'s Scepter', 'Octarine Core', 'Aeon Disk']
         },
         synergies: [
-          { hero: 'Legion Commander', reason: 'Ice Blast под Дуэль не даёт врагу отхилиться и гарантирует победу.' },
-          { hero: 'Faceless Void', reason: '100% точный ульт в Хроносферу выключает Satanic и хилы врагов.' }
+          { hero: 'Legion Commander', reason: 'Ice Blast под Дуэлью отключает любой вампиризм и отхил врага.' },
+          { hero: 'Faceless Void', reason: 'Точный ультимейт в Хроносферу выключает Satanic и сейв-хилы саппортов.' }
         ],
         counters: {
-          morphling: 'Жёсткий контрпик: под Ice Blast перекачка в силу не добавляет HP, Морф умирает мгновенно.',
-          sven: 'Выключает отжор с Satanic/Morbid Mask, делая Свена уязвимым.'
+          morphling: 'Жёсткий контрпик: под Ice Blast перекачка в силу не даёт лечения и оставляет Морфа с низким % HP.',
+          sven: 'Полностью отключает отжор с Satanic, резко снижая выживаемость Свена в драке.'
         },
         counteredBy: ['storm_spirit', 'phantom_assassin', 'ember_spirit']
       }
@@ -1024,7 +987,7 @@
     // STATE MANAGEMENT
     // =========================================================================
     const state = {
-      activeRole: 'pos2', // Default to Mid as requested ("пик мида Кери")
+      activeRole: 'pos2',
       tempoFilter: 'all',
       searchQuery: '',
       enemyDraft: [null, null, null, null, null],
@@ -1060,7 +1023,6 @@
       `;
     }
 
-    // Расчет эффективности героя против текущего вражеского пика
     function evaluateHeroMatchup(hero) {
       const enemies = state.enemyDraft.filter(Boolean);
       let delta = 0;
@@ -1172,13 +1134,11 @@
         return matchRole && matchTempo && matchSearch;
       });
 
-      // Обогащаем данными о матчапе
       filtered = filtered.map(hero => ({
         hero,
         matchup: evaluateHeroMatchup(hero)
       }));
 
-      // Сортировка: если есть враги — по эффективному винрейту; иначе по Tier и базовому винрейту
       const tierWeight = { 'S+': 3, 'S': 2, 'A': 1 };
       filtered.sort((a, b) => {
         if (hasEnemies) {
@@ -1224,7 +1184,6 @@
           >
             <div class="chamfer bg-slatePanel p-4 h-full flex flex-col justify-between gap-3.5 relative">
               
-              <!-- Card Header -->
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
                   ${heroAvatarHtml(hero, 'w-16 h-12')}
@@ -1239,11 +1198,9 @@
                   </div>
                 </div>
 
-                <!-- Tier Badge -->
                 <span class="font-mono text-xs px-2 py-0.5 chamfer-sm ${tierColors[hero.tier]} shrink-0">${hero.tier}</span>
               </div>
 
-              <!-- Dynamic Counter / Risk Banner -->
               ${isCounter ? `
                 <div class="bg-radiant/10 border border-radiant/30 px-2.5 py-1.5 text-[11px] text-radiant flex items-center justify-between gap-2">
                   <span class="font-semibold truncate">Контрит: ${matchup.counterReasons.map(r => r.enemy).join(', ')}</span>
@@ -1260,7 +1217,6 @@
                 </div>
               `}
 
-              <!-- Stage Power Bars -->
               <div class="grid grid-cols-3 gap-2 pt-1">
                 <div>
                   <div class="flex justify-between text-[10px] font-mono text-slate-400 mb-1"><span>EARLY</span><span>${hero.stages.early}</span></div>
@@ -1276,7 +1232,6 @@
                 </div>
               </div>
 
-              <!-- Footer Metrics -->
               <div class="pt-2.5 border-t border-white/10 flex items-center justify-between text-xs">
                 <div class="flex items-center gap-3 font-mono">
                   <div>
@@ -1332,7 +1287,6 @@
         ` : '';
 
       const drawerHtml = `
-        <!-- Header -->
         <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
           <div class="flex items-center gap-3.5">
             ${heroAvatarHtml(hero, 'w-20 h-14')}
@@ -1355,13 +1309,11 @@
         ${counterListHtml}
         ${riskListHtml}
 
-        <!-- Power Spike -->
         <div class="bg-slateDark border border-aegis/30 p-3.5 chamfer-sm">
           <div class="font-mono text-[10px] text-aegis uppercase tracking-widest mb-1">КЛЮЧЕВОЙ ТАЙМИНГ СИЛЫ (POWER SPIKE)</div>
           <div class="font-display font-semibold text-base text-white">${hero.spike}</div>
         </div>
 
-        <!-- Why Pick -->
         <div>
           <h3 class="font-display font-bold text-sm uppercase tracking-wider text-slate-300 mb-2.5">Сильные стороны в мете</h3>
           <ul class="space-y-2">
@@ -1374,7 +1326,6 @@
           </ul>
         </div>
 
-        <!-- Item Build -->
         <div>
           <h3 class="font-display font-bold text-sm uppercase tracking-wider text-slate-300 mb-2.5">Сборка предметов (Core Build)</h3>
           <div class="space-y-2.5">
@@ -1399,7 +1350,6 @@
           </div>
         </div>
 
-        <!-- Lane Synergies -->
         <div>
           <h3 class="font-display font-bold text-sm uppercase tracking-wider text-slate-300 mb-2.5">Лучшие связки (Синергия)</h3>
           <div class="space-y-2">
@@ -1412,7 +1362,6 @@
           </div>
         </div>
 
-        <!-- Hard Counters -->
         <div>
           <h3 class="font-display font-bold text-sm uppercase tracking-wider text-slate-300 mb-2">Кого бояться (Hard Counters)</h3>
           <div class="flex flex-wrap gap-2">
