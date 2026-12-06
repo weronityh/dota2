@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEGIS // DRAFT — Тактический центр драфта Dota 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { obsidian: '#090B10', slateDark: '#12161F', slatePanel: '#161B26', aegis: '#D4AF37', radiant: '#10B981', dire: '#EF4444' },
+          fontFamily: { display: ['Chakra Petch', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'], sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-role="pos5" class="bg-grid-pattern selection:bg-aegis/30 selection:text-white">
+
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-obsidian/90 backdrop-blur-xl">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 space-y-2.5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 chamfer-sm bg-gradient-to-br from-aegis to-amber-700 flex items-center justify-center shadow-[0_0_15px_rgba(212,175,55,0.35)]">
+            <svg class="w-5 h-5 text-obsidian" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5zm0 4.18L17.5 9.2v3.8c0 3.79-2.43 7.31-5.5 8.46-3.07-1.15-5.5-4.67-5.5-8.46V9.2L12 6.18z"/><path d="M12 8l-3 4h2v4l3-4h-2z"/></svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-bold text-lg tracking-wider text-white">AEGIS <span class="text-aegis">//</span> DRAFT</span>
+              <span class="font-mono text-[10px] px-1.5 py-0.5 bg-aegis/15 text-aegis border border-aegis/30 uppercase tracking-widest">VERIFIED META</span>
+            </div>
+            <p class="text-[11px] text-slate-400">Тактический подбор пика, контрпиков и синергий линий</p>
+          </div>
+        </div>
+        <div class="relative w-full sm:w-64">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="searchInput" type="text" placeholder="Поиск героя..." class="w-full bg-slateDark border border-white/10 focus:border-aegis/70 outline-none pl-9 pr-3 py-1.5 text-xs text-white placeholder-slate-500 chamfer-sm transition" />
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pt-2 border-t border-white/5">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" id="roleTabs"></div>
+        <div class="flex bg-slateDark border border-white/10 p-0.5 chamfer-sm self-start md:self-auto shrink-0" id="tempoTabs">
+          <button data-tempo="all" class="tempo-btn px-2.5 py-1 text-xs font-mono transition bg-aegis text-obsidian font-semibold cursor-pointer">ВСЕ</button>
+          <button data-tempo="early" class="tempo-btn px-2.5 py-1 text-xs font-mono text-slate-400 hover:text-white transition cursor-pointer">ТЕМП 20-30м</button>
+          <button data-tempo="late" class="tempo-btn px-2.5 py-1 text-xs font-mono text-slate-400 hover:text-white transition cursor-pointer">ЛЕЙТ 45м+</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <section class="chamfer bg-slateDark/90 border border-white/10 p-4 sm:p-5 relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-dire via-dire/40 to-transparent"></div>
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="px-2 py-0.5 text-[10px] font-mono font-bold tracking-widest uppercase bg-dire/20 text-dire border border-dire/40">DIRE DRAFT</span>
+            <h2 class="font-display font-bold text-base sm:text-lg tracking-wide text-white uppercase">Вражеский пик и авто-расчёт контрпиков</h2>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">Добавь героев противника в слоты — сетка ниже автоматически отсортирует лучших контрпиков с дельтой винрейта.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="randomEnemyBtn" class="chamfer-btn px-3 py-1.5 text-xs font-mono bg-white/5 hover:bg-aegis/20 text-aegis border border-aegis/30 transition flex items-center gap-1.5 cursor-pointer">Случайный пик врага</button>
+          <button id="clearEnemyBtn" class="chamfer-btn px-3 py-1.5 text-xs font-mono bg-white/5 hover:bg-dire/20 text-slate-300 hover:text-dire border border-white/10 transition cursor-pointer">Очистить</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3" id="enemySlots"></div>
+      <div id="draftAnalysisBanner" class="hidden mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2 text-radiant"><span id="draftAdviceText" class="font-medium"></span></div>
+        <div class="font-mono text-[11px] text-slate-400">Сортировка: <span class="text-aegis">Эффективность против драфта</span></div>
+      </div>
+    </section>
+
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 bg-radiant"></span>
+          <h1 id="arenaTitle" class="font-display font-bold text-xl sm:text-2xl tracking-wide text-white uppercase"></h1>
+        </div>
+        <p id="arenaSubtitle" class="text-xs text-slate-400 mt-0.5"></p>
+      </div>
+      <div class="font-mono text-xs text-slate-400">Найдено героев: <span id="heroCount" class="text-white font-bold">0</span></div>
+    </div>
+
+    <section id="heroGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 pb-12"></section>
+  </main>
+
+  <div id="heroDrawerBackdrop" class="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200"></div>
+  <aside id="heroDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-xl bg-[#0D1017] border-l border-aegis/30 shadow-2xl transform translate-x-full transition-transform duration-300 overflow-y-auto">
+    <div id="drawerContent" class="p-5 sm:p-6 space-y-6"></div>
+  </aside>
+
+  <div id="enemyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="chamfer bg-slatePanel border border-dire/40 w-full max-w-2xl max-h-[85vh] flex flex-col shadow-[0_0_50px_rgba(239,68,68,0.18)]">
+      <div class="p-4 border-b border-white/10 flex items-center justify-between gap-3">
+        <div>
+          <span class="font-mono text-[10px] text-dire uppercase tracking-widest">DIRE PICK SLOT</span>
+          <h3 class="font-display font-bold text-lg text-white">Выбери героя противника</h3>
+        </div>
+        <button id="closeEnemyModal" class="w-8 h-8 flex items-center justify-center bg-white/5 hover:bg-dire/20 text-slate-300 hover:text-white transition cursor-pointer">✕</button>
+      </div>
+      <div class="p-3 border-b border-white/10">
+        <input id="enemyModalSearch" type="text" placeholder="Введи имя героя..." class="w-full bg-obsidian border border-white/15 focus:border-dire outline-none px-3.5 py-2 text-sm text-white placeholder-slate-500 chamfer-sm" />
+      </div>
+      <div id="enemyModalGrid" class="p-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
